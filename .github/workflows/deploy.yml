@@ -16,7 +16,7 @@ env:
   GAR_REPOSITORY: springboot-repo
   IMAGE_NAME: springboot-app
 
-  GKE_CLUSTER: springboot-cluster
+  GKE_CLUSTER: banking-k8-cluster
   GKE_LOCATION: europe-west2
 
   DEPLOYMENT_NAME: springboot-app
