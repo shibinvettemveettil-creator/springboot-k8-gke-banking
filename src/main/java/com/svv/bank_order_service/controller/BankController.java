@@ -13,4 +13,10 @@ public class BankController {
     {
         return "Welcome Shibin";
     }
+
+    @GetMapping("/test")
+    public String test()
+    {
+        return "Test";
+    }
 }

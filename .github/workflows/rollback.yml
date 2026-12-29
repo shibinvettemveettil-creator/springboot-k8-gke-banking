@@ -1,0 +1,59 @@
+
+name: Rollback Spring Boot Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: "Deployment revision to roll back to (leave empty for previous revision)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - name: Set up Google Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Connect to GKE cluster
+        uses: google-github-actions/get-gke-credentials@v2
+        with:
+          cluster_name: banking-k8-cluster
+          location: europe-west2
+          project_id: banking-519017
+
+      - name: Show deployment history
+        run: |
+          kubectl rollout history deployment/springboot-app
+
+      - name: Rollback deployment
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          if [ -n "$REVISION" ]; then
+            echo "Rolling back to revision $REVISION"
+            kubectl rollout undo deployment/springboot-app \
+              --to-revision="$REVISION"
+          else
+            echo "Rolling back to previous revision"
+            kubectl rollout undo deployment/springboot-app
+          fi
+
+      - name: Verify rollback
+        run: |
+          kubectl rollout status deployment/springboot-app \
+            --timeout=180s
+
+          kubectl get pods -l app=springboot-app
