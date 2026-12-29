@@ -19,6 +19,7 @@ env:
   GKE_CLUSTER: banking-k8-cluster
   GKE_LOCATION: europe-west2
 
+
   DEPLOYMENT_NAME: springboot-app
 
 jobs:
