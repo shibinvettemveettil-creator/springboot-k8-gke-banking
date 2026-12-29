@@ -11,6 +11,6 @@ public class BankController {
     @GetMapping("/welcome")
     public String getName()
     {
-        return "Welcome to Bank of Shibin";
+        return "Welcome Shibin";
     }
 }
