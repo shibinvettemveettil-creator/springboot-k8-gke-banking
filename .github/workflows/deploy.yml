@@ -57,10 +57,10 @@ jobs:
           token_format: access_token
 
       # Step 5: Set up Google Cloud CLI
-        - name: Set up Google Cloud CLI
-          uses: google-github-actions/setup-gcloud@v2
-          with:
-           project_id: ${{ env.PROJECT_ID }}
+      - name: Set up Google Cloud CLI
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ env.PROJECT_ID }}
 
       # Step 5: Authenticate Docker
       - name: Login to Artifact Registry
